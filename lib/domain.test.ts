@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateDeck } from "./domain";
+import { validateCard, validateDeck } from "./domain";
 
 describe("validateDeck", () => {
   it("rejects an empty name", () => {
@@ -26,7 +26,6 @@ describe("validateDeck", () => {
   });
 });
 
-import { validateCard } from "./domain";
 
 describe("validateCard", () => {
   it("rejects an empty front with 'Front is required'", () => {
