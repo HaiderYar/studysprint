@@ -8,3 +8,6 @@ create table if not exists decks (
 );
 
 alter table decks enable row level security;
+
+-- Only the server-side role may use the table (auto-grant is off in this project).
+grant all on table public.decks to service_role;
