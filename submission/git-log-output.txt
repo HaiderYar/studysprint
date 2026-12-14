@@ -1,3 +1,5 @@
+$ git log --oneline
+c51c509 chore: rename vitest config to .mts to silence Vite warning
 ac34e65 docs: tick final project checklist items
 41c8fec docs: add hindsight on Q1 to reflection answer 1
 b821a6d docs: add reasoning to reflection answer 1
