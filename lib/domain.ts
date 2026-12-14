@@ -30,3 +30,17 @@ export function validateCard(front: string, back: string): CardValidation {
   }
   return { ok: true, value: { front: f, back: b } };
 }
+
+export const MAX_BOX = 5;
+
+// Leitner rule: correct moves up one box (capped at 5), wrong goes back to box 1.
+export function nextBox(box: number, correct: boolean): number {
+  return correct ? Math.min(box + 1, MAX_BOX) : 1;
+}
+
+// Study order: lowest box first, then oldest card first. Returns a new array.
+export function orderForStudy<T extends { box: number; created_at: string }>(cards: T[]): T[] {
+  return [...cards].sort(
+    (a, b) => a.box - b.box || Date.parse(a.created_at) - Date.parse(b.created_at),
+  );
+}
