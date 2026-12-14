@@ -48,10 +48,10 @@ If short on time, cut features, never steps.
 - [x] /grill-me, then /to-spec (PRD)
 - [x] /to-tickets
 - [x] Supabase project and tables (user creates, keys in .env.local)
-- [ ] GitHub repo (public) and push
-- [ ] Tickets 1 to 4 built with tests
-- [ ] Vercel deploy
-- [ ] Reflection (5 answers)
+- [x] GitHub repo (public) and push
+- [x] Tickets 1 to 4 built with tests
+- [x] Vercel deploy
+- [x] Reflection (5 answers)
 
 ## Agent skills
 
