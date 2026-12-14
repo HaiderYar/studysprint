@@ -1,0 +1,28 @@
+ac34e65 docs: tick final project checklist items
+41c8fec docs: add hindsight on Q1 to reflection answer 1
+b821a6d docs: add reasoning to reflection answer 1
+d2dee88 docs: add PRD and tickets copies under docs, add reflection
+9e9772c docs: add acceptance criteria, data model and Leitner rules to PRD
+79dab7d chore: merge ticket-4 into main
+5a733a9 feat: study mode with flip card, answer saving and session summary
+597cd50 feat: add nextBox and orderForStudy to domain module
+883f3b1 test: add failing nextBox and orderForStudy tests
+8884368 chore: merge ticket-3 into main
+5f1c9fc docs: record ticket 03 verification
+2ac9db0 feat: deck page with add-card form, box rail and index-card styling
+ff53014 feat: add cards table to schema
+6f630d0 feat: add validateCard to domain module
+4533ca1 test: add failing validateCard tests
+17ae386 chore: merge ticket-2 into main
+e10bfa4 docs: record deploy verification for ticket 02
+96d2a86 chore: merge ticket-1 into main
+25db6e6 docs: tick ticket 01 criteria and Supabase checklist
+dae2439 fix: set app title and description
+ffa9341 fix: grant decks table access to service_role
+e0a6f41 docs: correct setup note in reflection notes
+b2a4019 feat: deck list and create deck with server validation
+4e26896 feat: add validateDeck to domain module
+652821f test: add failing validateDeck tests
+6c6b3b2 chore: scaffold Next.js, Tailwind, Vitest and Supabase client
+865320d docs: add PRD spec, tickets and reflection notes
+4a81666 chore: add project config, CLAUDE.md and agent skill docs
