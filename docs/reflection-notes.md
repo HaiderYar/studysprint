@@ -27,3 +27,11 @@ Facts as they happened. Do not embellish.
 - Supabase created in East US to sit near Vercel's default function region. The Vercel function region has NOT been confirmed yet.
 - Earlier, an insert failed with "permission denied for table decks" (auto-grant off). Fixed with a grant to service_role. A 522 from Cloudflare on the first select was transient.
 - Live check by Claude: HTTP 200, title StudySprint, a deck created during local testing is visible, so production reads the database. NOT verified: creating a deck on the live site and seeing it persist after refresh (the user has to do this).
+
+## Ticket 03 (branch ticket-3): cards
+- validateCard tests written first: 7 failed (function missing), then 12 total passed after implementing.
+- Cards table SQL had to be run by the user in Supabase. Until then the API said the table was missing; I did not claim it worked.
+- Supabase returned Cloudflare 522 timeouts a few times on the free project; each cleared on retry. One run also returned an empty error object; the next run was fine. Cause not known.
+- Verified against the real DB with a throwaway deck: card insert defaults box to 1, box 6 is rejected by the DB constraint, deleting a deck cascades to its cards. Test rows were cleaned up.
+- NOT verified by me: the add-card form and deck page in a browser (the user must click through), and that RLS shows as enabled on the cards table.
+- UI direction chosen with the frontend-design skill: index-card look (red top rule, blue ruled lines), five-box rail, Bricolage Grotesque plus Source Serif 4.

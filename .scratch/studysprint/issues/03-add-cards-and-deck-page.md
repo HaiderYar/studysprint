@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Tests written first: empty front rejected with "Front is required", empty back rejected, 201-character back rejected, 200 characters accepted
+- [x] Tests written first: empty front rejected with "Front is required", empty back rejected, 201-character back rejected, 200 characters accepted
 - [ ] Deck page lists cards with their box
 - [ ] Adding a valid card shows it in box 1
 - [ ] Invalid input shows an error and keeps the typed text
 - [ ] Cards table has RLS on with no policies
-- [ ] `npm test`, `npm run lint` and `npm run build` pass
+- [x] `npm test`, `npm run lint` and `npm run build` pass
