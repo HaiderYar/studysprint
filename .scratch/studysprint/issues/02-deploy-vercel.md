@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Public Vercel URL loads the deck list
+- [x] Public Vercel URL loads the deck list (https://studysprint-seven-steel.vercel.app)
 - [ ] Creating a deck on the live URL persists in Supabase
-- [ ] Environment variables are set by the user in Vercel, never committed or pasted in chat
-- [ ] No `.env` file or key exists in the repo or its history
+- [x] Environment variables are set by the user in Vercel, never committed or pasted in chat
+- [x] No `.env` file or key exists in the repo or its history
