@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateCard, validateDeck } from "./domain";
+import { nextBox, orderForStudy, validateCard, validateDeck } from "./domain";
 
 describe("validateDeck", () => {
   it("rejects an empty name", () => {
@@ -62,5 +62,51 @@ describe("validateCard", () => {
 
   it("trims surrounding whitespace", () => {
     expect(validateCard("  Q  ", "  A  ")).toEqual({ ok: true, value: { front: "Q", back: "A" } });
+  });
+});
+
+describe("nextBox", () => {
+  it("moves a correct answer up one box", () => {
+    expect(nextBox(1, true)).toBe(2);
+    expect(nextBox(3, true)).toBe(4);
+    expect(nextBox(4, true)).toBe(5);
+  });
+
+  it("keeps a card in box 5 when answered correctly", () => {
+    expect(nextBox(5, true)).toBe(5);
+  });
+
+  it("sends a wrong answer back to box 1 from any box", () => {
+    expect(nextBox(1, false)).toBe(1);
+    expect(nextBox(3, false)).toBe(1);
+    expect(nextBox(5, false)).toBe(1);
+  });
+});
+
+describe("orderForStudy", () => {
+  const card = (id: string, box: number, created_at: string) => ({ id, box, created_at });
+
+  it("shows the lowest box first", () => {
+    const ordered = orderForStudy([
+      card("a", 4, "2026-01-01T00:00:00Z"),
+      card("b", 1, "2026-01-03T00:00:00Z"),
+      card("c", 3, "2026-01-02T00:00:00Z"),
+    ]);
+    expect(ordered.map((c) => c.id)).toEqual(["b", "c", "a"]);
+  });
+
+  it("orders cards in the same box oldest first", () => {
+    const ordered = orderForStudy([
+      card("new", 2, "2026-03-01T00:00:00Z"),
+      card("old", 2, "2026-01-01T00:00:00Z"),
+      card("mid", 2, "2026-02-01T00:00:00Z"),
+    ]);
+    expect(ordered.map((c) => c.id)).toEqual(["old", "mid", "new"]);
+  });
+
+  it("does not mutate the input array", () => {
+    const input = [card("a", 3, "2026-01-01T00:00:00Z"), card("b", 1, "2026-01-02T00:00:00Z")];
+    orderForStudy(input);
+    expect(input.map((c) => c.id)).toEqual(["a", "b"]);
   });
 });
