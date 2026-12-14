@@ -47,7 +47,7 @@ If short on time, cut features, never steps.
 - [x] setup-matt-pocock-skills
 - [x] /grill-me, then /to-spec (PRD)
 - [x] /to-tickets
-- [ ] Supabase project and tables (user creates, keys in .env.local)
+- [x] Supabase project and tables (user creates, keys in .env.local)
 - [ ] GitHub repo (public) and push
 - [ ] Tickets 1 to 4 built with tests
 - [ ] Vercel deploy

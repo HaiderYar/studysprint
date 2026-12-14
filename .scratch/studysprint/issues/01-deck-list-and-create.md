@@ -6,10 +6,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] Tests written first: empty deck name rejected, 101 characters rejected, 100 characters accepted
-- [ ] Home screen lists existing decks
-- [ ] Creating a deck with a valid name shows it in the list
-- [ ] Invalid name shows an error and keeps the typed text
-- [ ] Decks table has RLS on with no policies
-- [ ] The secret key is used only in server code
-- [ ] `npm test`, `npm run lint` and `npm run build` pass
+- [x] Tests written first: empty deck name rejected, 101 characters rejected, 100 characters accepted
+- [x] Home screen lists existing decks
+- [x] Creating a deck with a valid name shows it in the list
+- [x] Invalid name shows an error and keeps the typed text
+- [x] Decks table has RLS on with no policies
+- [x] The secret key is used only in server code
+- [x] `npm test`, `npm run lint` and `npm run build` pass
