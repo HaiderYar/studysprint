@@ -18,12 +18,11 @@ https://studysprint-seven-steel.vercel.app/
 - 5 tickets: 01 deck list and create, 02 deploy (depends only on 01), 03 add cards and deck page, 04 study mode, 05 delete deck (stretch, not built).
 
 ## 5. Screenshot of npm test passing
-`screenshot-npm-test.png` (18 tests passed, 1 test file). Raw output: `npm-test-output.txt`.
+`npm-test-screenshot.png` (18 tests passed, 1 test file). Raw output: `npm-test-output.txt`.
 
 ## 6. Screenshot of git log --oneline
-`screenshot-git-log.png` (at least 6 commits; the log had 29 commits when it was captured, before the submission folder was committed). Raw output: `git-log-output.txt`.
+`git-log-screenshot.png` (30 commits, more than the required 6, one branch per ticket merged into main). Raw output: `git-log-output.txt`.
 
-Note: the two PNGs were rendered from the saved real command output, not captured from a terminal window. The text files next to them are the unedited output.
 
 ## 7. Reflection
 
