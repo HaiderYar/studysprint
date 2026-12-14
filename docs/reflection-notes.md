@@ -19,3 +19,11 @@ Facts as they happened. Do not embellish.
 - Test file was first swept into the scaffold commit by `git add -A`; split it out into its own test: commit before pushing anything.
 - Next 16 has Cache Components on: `export const dynamic = "force-dynamic"` is rejected, and an uncached DB call in the page failed the build without env vars. Fix: async component inside Suspense plus `await connection()`.
 - Red then green was observed for validateDeck (module missing, then 5 passing).
+
+## Ticket 02 (branch ticket-2): deploy
+- History scan flagged 1 hit for a key pattern. It was a false positive (an npm integrity hash in package-lock.json). Checked the real key value against all history and the working tree: 0 matches.
+- GitHub repo created public (HaiderYar/studysprint) with gh; remote tree checked, no env files.
+- Vercel env vars (SUPABASE_URL, SUPABASE_SECRET_KEY) set by the user for Production and Preview. Supabase integration skipped on purpose (different variable names, extra access).
+- Supabase created in East US to sit near Vercel's default function region. The Vercel function region has NOT been confirmed yet.
+- Earlier, an insert failed with "permission denied for table decks" (auto-grant off). Fixed with a grant to service_role. A 522 from Cloudflare on the first select was transient.
+- Live check by Claude: HTTP 200, title StudySprint, a deck created during local testing is visible, so production reads the database. NOT verified: creating a deck on the live site and seeing it persist after refresh (the user has to do this).
