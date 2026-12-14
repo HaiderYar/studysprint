@@ -1,7 +1,7 @@
 # Reflection
 
 1. **Which /grill-me recommendation did you disagree with, and why?**
-   I did not disagree with any. I accepted all 8 recommendations, and when I was asked to push back on one, I still agreed with all of them.
+   I did not disagree with any. Every recommendation looked right to me for a 2-hour build, since each one kept the scope small and matched how I would have decided myself, so I accepted all 8. When I was asked to push back on one, I reread them and still had nothing I wanted to change.
 
 2. **What did you cut from scope, and why?**
    Login and per-user decks, editing and deleting cards, deck delete (kept as a stretch ticket), stats, images, import/export, typed-answer checking and time-based scheduling. None of them is needed to show the Leitner logic, and the time budget was 2 hours.
