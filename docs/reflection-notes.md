@@ -35,3 +35,10 @@ Facts as they happened. Do not embellish.
 - Verified against the real DB with a throwaway deck: card insert defaults box to 1, box 6 is rejected by the DB constraint, deleting a deck cascades to its cards. Test rows were cleaned up.
 - NOT verified by me: the add-card form and deck page in a browser (the user must click through), and that RLS shows as enabled on the cards table.
 - UI direction chosen with the frontend-design skill: index-card look (red top rule, blue ruled lines), five-box rail, Bricolage Grotesque plus Source Serif 4.
+
+## Ticket 04 (branch ticket-4): study mode
+- nextBox and orderForStudy tests written first: 6 failed, then 18 total passed.
+- Server action recordAnswer reads the stored box from the DB and computes the new box there; the client never sends a box value.
+- Checked with the dev server and a throwaway deck (3 cards, boxes 4, 1, 1): deck page rail counts correct; study page order was box 1 oldest, box 1 newest, box 4.
+- Cleanup of the throwaway deck failed once (probably another transient timeout), so I checked what was left before deleting and removed only my own test deck. The user's decks were not touched.
+- NOT verified by me: clicking Show answer, Got it, Missed it in a browser and confirming the box changed after a refresh; the Done screen; the empty-deck message. An unknown deck id returned HTTP 200 (not 404) because the not-found renders after streaming starts; I did not check the page body.

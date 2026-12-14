@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Tests written first: correct moves up one box, box 5 stays 5, wrong goes to box 1, study order is lowest box first then oldest first
+- [x] Tests written first: correct moves up one box, box 5 stays 5, wrong goes to box 1, study order is lowest box first then oldest first
 - [ ] Study page steps through the ordered list once
 - [ ] Answers persist; the box is correct after a refresh
 - [ ] Done screen appears after the last card
 - [ ] Empty deck shows "Add cards first"
-- [ ] `npm test`, `npm run lint` and `npm run build` pass
+- [x] `npm test`, `npm run lint` and `npm run build` pass

@@ -35,6 +35,14 @@ async function DeckView({ params }: { params: Promise<{ id: string }> }) {
         </p>
       </div>
 
+      {list.length > 0 ? (
+        <Link href={`/decks/${deck.id}/study`} className="w-fit rounded bg-ink px-6 py-3 text-lg font-semibold text-white">
+          Study this deck
+        </Link>
+      ) : (
+        <p className="font-medium text-ink-soft">Add cards first, then you can study.</p>
+      )}
+
       <BoxRail counts={counts} />
 
       <AddCardForm deckId={deck.id} />
