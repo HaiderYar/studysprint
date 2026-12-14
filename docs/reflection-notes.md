@@ -12,3 +12,10 @@ Facts as they happened. Do not embellish.
 
 ## Setup
 - setup-matt-pocock-skills was started and skipped by the user. Answers given: local markdown, default triage labels, single-context docs. Nothing written yet.
+
+## Ticket 01 (branch ticket-1)
+- Scaffolded Next.js 16.5.1 via create-next-app in a temp folder, then copied in (target folder was not empty).
+- Vitest install failed with an ERESOLVE peer conflict (vitest 5 needs @types/node 22+, scaffold had 20). Fixed by bumping @types/node to ^22, not by forcing.
+- Test file was first swept into the scaffold commit by `git add -A`; split it out into its own test: commit before pushing anything.
+- Next 16 has Cache Components on: `export const dynamic = "force-dynamic"` is rejected, and an uncached DB call in the page failed the build without env vars. Fix: async component inside Suspense plus `await connection()`.
+- Red then green was observed for validateDeck (module missing, then 5 passing).
