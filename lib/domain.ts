@@ -10,3 +10,23 @@ export function validateDeck(name: string): Validation {
   }
   return { ok: true, value };
 }
+
+export const CARD_TEXT_MAX = 200;
+
+export type CardValidation =
+  | { ok: true; value: { front: string; back: string } }
+  | { ok: false; error: string };
+
+export function validateCard(front: string, back: string): CardValidation {
+  const f = front.trim();
+  const b = back.trim();
+  if (f.length === 0) return { ok: false, error: "Front is required" };
+  if (b.length === 0) return { ok: false, error: "Back is required" };
+  if (f.length > CARD_TEXT_MAX) {
+    return { ok: false, error: `Front must be at most ${CARD_TEXT_MAX} characters` };
+  }
+  if (b.length > CARD_TEXT_MAX) {
+    return { ok: false, error: `Back must be at most ${CARD_TEXT_MAX} characters` };
+  }
+  return { ok: true, value: { front: f, back: b } };
+}

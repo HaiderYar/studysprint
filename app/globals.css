@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f4f6f8;
+  --ink: #16213a;
+  --ink-soft: #55607a;
+  --card: #ffffff;
+  --rule-red: #d64045;
+  --rule-blue: #9db4d8;
+  --line: #dde3ec;
+  --box-1: #d64045;
+  --box-2: #e9a23b;
+  --box-3: #9cbf4e;
+  --box-4: #2fa39a;
+  --box-5: #2f5da8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-card: var(--card);
+  --color-rule-red: var(--rule-red);
+  --color-rule-blue: var(--rule-blue);
+  --color-line: var(--line);
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--box-5);
+  outline-offset: 2px;
+}
+
+/* An index card: red top rule, faint blue ruled lines. */
+.index-card {
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in srgb, var(--rule-blue) 45%, transparent) 31px,
+    color-mix(in srgb, var(--rule-blue) 45%, transparent) 32px
+  );
+  background-position: 0 44px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rule-red);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--line), 0 10px 24px -14px rgb(22 33 58 / 0.35);
+}
+
+.flip-scene { perspective: 1200px; }
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.flip-card[data-flipped="true"] { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card { transition: none; }
 }

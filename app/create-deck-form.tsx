@@ -7,29 +7,24 @@ export function CreateDeckForm() {
   const [state, action, pending] = useActionState<DeckFormState, FormData>(createDeck, {});
   return (
     <form action={action} className="flex flex-col gap-2">
-      <label htmlFor="name" className="text-sm font-medium">
-        New deck
+      <label htmlFor="name" className="font-semibold">
+        Name a new deck
       </label>
       <div className="flex gap-2">
         <input
           id="name"
           name="name"
           defaultValue={state.name ?? ""}
-          placeholder="e.g. Spanish verbs"
-          className="flex-1 rounded border border-zinc-300 px-3 py-2"
+          placeholder="Spanish verbs"
+          className="min-w-0 flex-1 rounded border border-line bg-card px-3 py-2 text-lg"
         />
-        <button
-          disabled={pending}
-          className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-50"
-        >
-          {pending ? "Creating..." : "Create"}
+        <button disabled={pending} className="rounded bg-ink px-5 py-2 font-semibold text-white disabled:opacity-50">
+          {pending ? "Creating..." : "Create deck"}
         </button>
       </div>
-      {state.error && (
-        <p role="alert" className="text-sm text-red-600">
-          {state.error}
-        </p>
-      )}
+      <p role="alert" className="min-h-5 text-sm font-medium text-rule-red">
+        {state.error}
+      </p>
     </form>
   );
 }

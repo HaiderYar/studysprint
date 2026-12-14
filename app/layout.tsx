@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "StudySprint",
@@ -19,11 +13,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${bricolage.variable} ${sourceSerif.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <header className="border-b border-line bg-card">
+          <div className="mx-auto flex max-w-2xl items-center px-5 py-3">
+            <Link href="/" className="text-lg font-bold tracking-tight">
+              StudySprint
+            </Link>
+          </div>
+        </header>
+        <div className="mx-auto w-full max-w-2xl flex-1 px-5 py-10">{children}</div>
+      </body>
     </html>
   );
 }
