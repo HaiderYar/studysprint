@@ -66,6 +66,48 @@ A small web app. The learner creates decks, adds cards (front = question, back =
 - Known gap: server actions and pages are not covered by automated tests. They are checked manually on the deployed app (create deck, add card, study, refresh and confirm the box persisted).
 - Prior art: none, this is a new codebase.
 
+## Acceptance Criteria
+
+1. Saving a card with an empty front shows "Front is required" and saves nothing.
+2. Saving a card with an empty back shows "Back is required" and saves nothing.
+3. Saving a card whose front or back is 201 characters is rejected with a "must be at most 200 characters" message. Exactly 200 is accepted.
+4. Saving a deck with an empty name is rejected. A 101-character name is rejected. A 100-character name is accepted.
+5. A new card starts in box 1 and the deck page shows its box.
+6. Answering "Got it" on a card in box 2 moves it to box 3.
+7. Answering "Got it" on a card in box 5 leaves it in box 5.
+8. Answering "Missed it" on a card in any box moves it to box 1.
+9. Study order is lowest box first. Cards in the same box are ordered oldest first.
+10. A card's new box is still correct after refreshing the page.
+11. Opening study on a deck with no cards shows "Add cards first" and no session starts.
+12. After the last card of a session, a "Session done" screen shows how many answers were right.
+13. A deck created on the live Vercel URL is still listed after a page refresh.
+14. A browser cannot read or write the tables directly: both have row level security on with no policies.
+
+## Data Model
+
+Table `decks`:
+- `id` uuid, primary key, default random
+- `name` text, not null, 1 to 100 characters
+- `created_at` timestamptz, default now
+
+Table `cards`:
+- `id` uuid, primary key, default random
+- `deck_id` uuid, not null, references `decks(id)`, deleted with its deck
+- `front` text, not null, 1 to 200 characters
+- `back` text, not null, 1 to 200 characters
+- `box` integer, not null, default 1, between 1 and 5
+- `created_at` timestamptz, default now
+
+Both tables have row level security on and no policies. Only the server, using the secret key, reads and writes them.
+
+## Leitner Rules
+
+- There are 5 boxes, numbered 1 to 5. A new card is in box 1.
+- Correct answer: the card moves up one box. A card in box 5 stays in box 5.
+- Wrong answer: the card goes back to box 1, from any box.
+- Study order: lowest box first. Within a box, oldest card first (by created time).
+- One session shows each card once, in the order computed when the session starts. There is no time-based scheduling.
+
 ## Out of Scope
 
 Login and users, per-user decks, edit deck, edit card, delete card, images, import/export, statistics, time-based review scheduling, typed-answer checking, shuffle, paid services. Deck delete is a stretch goal only.
