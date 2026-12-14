@@ -1,7 +1,7 @@
 # Reflection
 
 1. **Which /grill-me recommendation did you disagree with, and why?**
-   I did not disagree with any. Every recommendation looked right to me for a 2-hour build, since each one kept the scope small and matched how I would have decided myself, so I accepted all 8. When I was asked to push back on one, I reread them and still had nothing I wanted to change.
+   During the session I did not disagree with any. Every recommendation looked right to me for a 2-hour build, since each one kept the scope small, so I accepted all 8. Looking back, the one I would now challenge is Q1 (one shared global pool of decks): with no login, anyone with the public URL can add cards and change everyone's box progress. That is fine for a demo, but I would use per-browser decks for anything real.
 
 2. **What did you cut from scope, and why?**
    Login and per-user decks, editing and deleting cards, deck delete (kept as a stretch ticket), stats, images, import/export, typed-answer checking and time-based scheduling. None of them is needed to show the Leitner logic, and the time budget was 2 hours.
