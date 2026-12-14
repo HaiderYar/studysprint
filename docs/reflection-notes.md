@@ -11,7 +11,7 @@ Facts as they happened. Do not embellish.
 - Known downsides accepted: anyone can add junk on a public URL, shared box progress, stale list if two people study at once, no way to fix card typos.
 
 ## Setup
-- setup-matt-pocock-skills was started and skipped by the user. Answers given: local markdown, default triage labels, single-context docs. Nothing written yet.
+- setup-matt-pocock-skills was started and the user first said "skip for now" at the draft stage. Answers given: local markdown, default triage labels, single-context docs. After grilling, the user approved writing the files and they were written.
 
 ## Ticket 01 (branch ticket-1)
 - Scaffolded Next.js 16.5.1 via create-next-app in a temp folder, then copied in (target folder was not empty).
